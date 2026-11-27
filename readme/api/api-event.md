@@ -272,7 +272,10 @@ HTTP 200
 | 400 | `Invalid candidates JSON` | 候補日のJSONが不正、または配列ではない |
 | 400 | `Invalid candidate data` | 候補日の要素がオブジェクトではない |
 | 400 | `Invalid candidate id` | 候補日IDが不正、または対象イベントに属していない |
+| 400 | `candidate not found` | 候補日が存在しない |
 | 400 | `Duplicate candidate id` | 同じ候補日IDが重複している |
+| 400 | `Date or venue is required` | 候補日かつ会場の入力がない |
+| 400 | `Past dates are not allowed` | 過去日を指定している |
 | 400 | `Invalid venue id` | 会場IDが不正 |
 | 400 | `Invalid open_at` | 開場日時の形式が不正 |
 | 400 | `Invalid start_at` | 開演日時の形式が不正 |

@@ -50,6 +50,7 @@ function sanitizeEventString($value, string $field): string {
 
 // DATETIMEを検証
 function normalizeEventDateTime($value, string $field): ?string {
+
   if ($value === null || $value === '') {
     return null;
   }
@@ -304,8 +305,15 @@ try {
     eventError('Invalid candidates JSON', 400);
   }
 
+  // 候補がない場合はエラー
+  if (count($candidates) === 0) {
+    eventError('candidate not found', 400);
+  }
+
   $normalized_candidates = [];
   $submitted_candidate_ids = [];
+
+  $today = date('Y-m-d', time() + 0);
 
   foreach ($candidates as $candidate) {
 
@@ -376,6 +384,25 @@ try {
       $candidate->start_at ?? null,
       'start_at'
     );
+
+    // 日時・会場がともに未指定の場合はエラー
+    if (
+      $venue_id === null
+      && $open_at === null
+      && $start_at === null
+    ) {
+      eventError('Date or venue is required', 400);
+    }
+
+    // 過去日の場合はエラー
+    $event_at = $start_at ?? $open_at;
+
+    if (
+      $event_at !== null
+      && substr($event_at, 0, 10) < $today
+    ) {
+      eventError('Past dates are not allowed', 400);
+    }
 
     // 料金
     $fee = sanitizeEventString(
