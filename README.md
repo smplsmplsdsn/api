@@ -1,3 +1,7 @@
+# 周辺駅情報取得
+
+- [更新方法](readme/setup/stations.md)
+
 # Standup Spot
 
 Standup Spot の 開発環境・API・DATABASE に関する仕様書を管理するディレクトリ。
@@ -23,6 +27,8 @@ APIのエンドポイント、認証、リクエスト、レスポンス、処�
 データベースのテーブル構造、カラム、制約、テーブル間の関連などを定義する。
 
 - [DATABASE仕様書一覧](readme/database/README.md)
+
+###
 
 ## 仕様書ポリシー
 
